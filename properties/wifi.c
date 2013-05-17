@@ -230,7 +230,7 @@ static void wifi_ipconfig(GtkWidget *table, struct config_data *data, GtkTreeIte
 
 	data->ipv4_config = ipv4_config;
 
-	if (g_str_equal(ipv4_config.method, "dhcp") == TRUE)
+	if (!ipv4_config.method || g_str_equal(ipv4_config.method, "dhcp") == TRUE)
 		update_wifi_ipv4(data, CONNMAN_POLICY_DHCP);
 	else
 		update_wifi_ipv4(data, CONNMAN_POLICY_MANUAL);

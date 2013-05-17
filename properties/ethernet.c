@@ -194,7 +194,7 @@ void add_ethernet_service(GtkWidget *mainbox, GtkTreeIter *iter, struct config_d
 
 	data->button = button;
 
-	if (g_str_equal(ipv4_config.method, "dhcp") == TRUE)
+	if (!ipv4_config.method || g_str_equal(ipv4_config.method, "dhcp") == TRUE)
 		update_ethernet_ipv4(data, CONNMAN_POLICY_DHCP);
 	else
 		update_ethernet_ipv4(data, CONNMAN_POLICY_MANUAL);
